@@ -41,7 +41,7 @@ async function groq(system: string, user: string, model?: string): Promise<strin
 async function gemini(system: string, user: string): Promise<string> {
   const key = process.env.GEMINI_API_KEY;
   if (!key) throw new Error("GEMINI_API_KEY is not set");
-  const model = process.env.GEMINI_MODEL || "gemini-3.8-flash";
+  const model = process.env.GEMINI_MODEL || "gemini-3.1-flash-lite";
   for (let attempt = 0; attempt < 2; attempt++) {
     const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
       method: "POST",
