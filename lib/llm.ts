@@ -14,7 +14,7 @@ const msg = (e: unknown) => (e instanceof Error ? e.message : String(e));
 async function groq(system: string, user: string, model?: string): Promise<string> {
   const key = process.env.GROQ_API_KEY;
   if (!key) throw new Error("GROQ_API_KEY is not set");
-  const useModel = model || process.env.GROQ_MODEL || "llama-3.3-70b-versatile";
+  const useModel =   model ||   process.env.GROQ_MODEL ||   "openai/gpt-oss-120b";
   for (let attempt = 0; attempt < 2; attempt++) {
     const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
       method: "POST",
